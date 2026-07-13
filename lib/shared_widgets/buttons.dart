@@ -170,34 +170,36 @@ class SecondaryIconButton extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        minimumSize: Size(fullWidth ? double.infinity : 0, height),
-        side: BorderSide(
-          color: onPressed == null
-              ? colorScheme.onSurface.withValues(alpha: 0.3)
-              : colorScheme.primary,
-          width: 1.5,
+    return Expanded(
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          minimumSize: Size(fullWidth ? double.infinity : 0, height),
+          side: BorderSide(
+            color: onPressed == null
+                ? colorScheme.onSurface.withValues(alpha: 0.3)
+                : colorScheme.primary,
+            width: 1.5,
+          ),
         ),
-      ),
-      child: Row(
-        mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          if (iconPath != null || leadingIcon != null) ...[
-            if (iconPath != null)
-              Image.asset(iconPath!, width: 20, height: 20)
-            else if (leadingIcon != null)
-              Icon(leadingIcon, size: 24, color: colorScheme.onSurface),
-            const SizedBox(width: AppSpacing.sm),
+        child: Row(
+          mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (iconPath != null || leadingIcon != null) ...[
+              if (iconPath != null)
+                Image.asset(iconPath!, width: 20, height: 20)
+              else if (leadingIcon != null)
+                Icon(leadingIcon, size: 24, color: colorScheme.onSurface),
+              const SizedBox(width: AppSpacing.sm),
+            ],
+            Text(text, style: textTheme.labelLarge?.copyWith(color: colorScheme.primary)),
+            if (trailingIcon != null) ...[
+              const SizedBox(width: AppSpacing.sm),
+              Icon(trailingIcon, size: 18, color: colorScheme.primary),
+            ],
           ],
-          Text(text, style: textTheme.labelLarge?.copyWith(color: colorScheme.primary)),
-          if (trailingIcon != null) ...[
-            const SizedBox(width: AppSpacing.sm),
-            Icon(trailingIcon, size: 18, color: colorScheme.primary),
-          ],
-        ],
+        ),
       ),
     );
   }

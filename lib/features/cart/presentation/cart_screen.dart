@@ -44,9 +44,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
         ),
       ),
       body: cart.items.isEmpty
-          ? EmptyStateView.cart(
-              onBrowse: () => context.go('/collections'),
-            )
+          ? EmptyStateView.cart(onBrowse: () => context.go('/collections'))
           : Column(
               children: [
                 Expanded(
@@ -56,22 +54,31 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     itemBuilder: (context, index) {
                       final item = cart.items[index];
                       return _CartItemCard(
-                        item: item,
-                        onRemove: () {
-                          ref.read(cartProvider.notifier).removeFromCart(item.id);
-                          HapticFeedback.lightImpact();
-                        },
-                        onQuantityChange: (qty) {
-                          ref.read(cartProvider.notifier).updateQuantity(item.id, qty);
-                        },
-                      ).animate().fadeIn(delay: (index * 50).ms).slideX(begin: 0.1, end: 0);
+                            item: item,
+                            onRemove: () {
+                              ref
+                                  .read(cartProvider.notifier)
+                                  .removeFromCart(item.id);
+                              HapticFeedback.lightImpact();
+                            },
+                            onQuantityChange: (qty) {
+                              ref
+                                  .read(cartProvider.notifier)
+                                  .updateQuantity(item.id, qty);
+                            },
+                          )
+                          .animate()
+                          .fadeIn(delay: (index * 50).ms)
+                          .slideX(begin: 0.1, end: 0);
                     },
                   ),
                 ),
 
                 // Coupon section
                 Container(
-                  margin: const EdgeInsets.symmetric(horizontal: AppSpacing.screenHorizontal),
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.screenHorizontal,
+                  ),
                   child: _showCouponField
                       ? Row(
                           children: [
@@ -81,9 +88,14 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                                 decoration: InputDecoration(
                                   hintText: 'Enter coupon code',
                                   suffixIcon: IconButton(
-                                    icon: Icon(Icons.check, color: colorScheme.primary),
+                                    icon: Icon(
+                                      Icons.check,
+                                      color: colorScheme.primary,
+                                    ),
                                     onPressed: () {
-                                      ref.read(cartProvider.notifier).applyCoupon(_couponController.text);
+                                      ref
+                                          .read(cartProvider.notifier)
+                                          .applyCoupon(_couponController.text);
                                       setState(() => _showCouponField = false);
                                     },
                                   ),
@@ -92,13 +104,17 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                             ),
                             IconButton(
                               icon: const Icon(Icons.close),
-                              onPressed: () => setState(() => _showCouponField = false),
+                              onPressed: () =>
+                                  setState(() => _showCouponField = false),
                             ),
                           ],
                         )
                       : Row(
                           children: [
-                            Icon(Icons.local_offer_outlined, color: colorScheme.primary),
+                            Icon(
+                              Icons.local_offer_outlined,
+                              color: colorScheme.primary,
+                            ),
                             const SizedBox(width: AppSpacing.sm),
                             Expanded(
                               child: Text(
@@ -109,8 +125,11 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                               ),
                             ),
                             TextButton(
-                              onPressed: () => setState(() => _showCouponField = true),
-                              child: Text(cart.appliedCoupon != null ? 'Change' : 'Apply'),
+                              onPressed: () =>
+                                  setState(() => _showCouponField = true),
+                              child: Text(
+                                cart.appliedCoupon != null ? 'Change' : 'Apply',
+                              ),
                             ),
                           ],
                         ),
@@ -129,15 +148,36 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     children: [
                       _SummaryRow(label: 'Subtotal', value: cartTotal.subtotal),
                       if (cartTotal.discount > 0)
-                        _SummaryRow(label: 'Discount', value: -cartTotal.discount, isDiscount: true),
-                      _SummaryRow(label: 'Making Charges', value: cartTotal.makingCharges),
+                        _SummaryRow(
+                          label: 'Discount',
+                          value: -cartTotal.discount,
+                          isDiscount: true,
+                        ),
+                      _SummaryRow(
+                        label: 'Making Charges',
+                        value: cartTotal.makingCharges,
+                      ),
                       _SummaryRow(label: 'GST (3%)', value: cartTotal.gst),
-                      _SummaryRow(label: 'Delivery', value: cartTotal.deliveryCharge > 0 ? cartTotal.deliveryCharge : 0, isFree: cartTotal.deliveryCharge == 0),
-                      Divider(height: AppSpacing.lg, color: colorScheme.outlineVariant),
+                      _SummaryRow(
+                        label: 'Delivery',
+                        value: cartTotal.deliveryCharge > 0
+                            ? cartTotal.deliveryCharge
+                            : 0,
+                        isFree: cartTotal.deliveryCharge == 0,
+                      ),
+                      Divider(
+                        height: AppSpacing.lg,
+                        color: colorScheme.outlineVariant,
+                      ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Grand Total', style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                          Text(
+                            'Grand Total',
+                            style: textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                           Text(
                             '₹${cartTotal.grandTotal.toStringAsFixed(0)}',
                             style: textTheme.titleLarge?.copyWith(
@@ -216,7 +256,10 @@ class _CartItemCard extends StatelessWidget {
                 width: 80,
                 height: 80,
                 color: colorScheme.surfaceContainerHighest,
-                child: Icon(Icons.diamond_outlined, color: colorScheme.onSurfaceVariant),
+                child: Icon(
+                  Icons.diamond_outlined,
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),
@@ -232,7 +275,9 @@ class _CartItemCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         item.productName,
-                        style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -249,7 +294,9 @@ class _CartItemCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   item.tier,
-                  style: textTheme.bodySmall?.copyWith(color: colorScheme.primary),
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colorScheme.primary,
+                  ),
                 ),
                 if (item.size != null) ...[
                   const SizedBox(height: 2),
@@ -272,7 +319,9 @@ class _CartItemCard extends StatelessWidget {
                             onTap: () => onQuantityChange(item.quantity - 1),
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                            ),
                             child: Text(
                               item.quantity.toString(),
                               style: textTheme.bodyMedium,
@@ -349,12 +398,20 @@ class _SummaryRow extends StatelessWidget {
         children: [
           Text(
             label,
-            style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+            style: textTheme.bodyMedium?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
           ),
           Text(
-            isFree ? 'FREE' : isDiscount ? '-₹${value.toStringAsFixed(0)}' : '₹${value.toStringAsFixed(0)}',
+            isFree
+                ? 'FREE'
+                : isDiscount
+                ? '-₹${value.toStringAsFixed(0)}'
+                : '₹${value.toStringAsFixed(0)}',
             style: textTheme.bodyMedium?.copyWith(
-              color: isDiscount || isFree ? Colors.green : colorScheme.onSurface,
+              color: isDiscount || isFree
+                  ? Colors.green
+                  : colorScheme.onSurface,
             ),
           ),
         ],

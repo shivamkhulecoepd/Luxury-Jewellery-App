@@ -151,7 +151,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                 Row(
                   spacing: AppSpacing.md,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     // Social login buttons
                     SecondaryIconButton(
