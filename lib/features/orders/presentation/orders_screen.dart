@@ -296,6 +296,7 @@ class OrderDetailScreen extends StatelessWidget {
             Text('Delivery Address', style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: AppSpacing.md),
             Container(
+              width: double.infinity,
               padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
                 color: colorScheme.surfaceContainerHighest,
